@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector de Nombres Limitado</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e24;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 1000px;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #2a2a35;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            width: 300px;
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #4caf50;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #3a3a4a;
+            padding-bottom: 10px;
+        }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .name-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Estilos del Interruptor Deslizante (Switch) */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #555;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #4caf50;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Elige a los integrantes presentes para jugar</h2>
+    
+    <div class="switch-row">
+        <span class="name-label">Hernan</span>
+        <label class="switch">
+            <input type="checkbox" class="user-switch" value="Hernan">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="switch-row">
+        <span class="name-label">Juan</span>
+        <label class="switch">
+            <input type="checkbox" class="user-switch" value="Juan">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="switch-row">
+        <span class="name-label">Alejandro</span>
+        <label class="switch">
+            <input type="checkbox" class="user-switch" value="Alejandro">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="switch-row">
+        <span class="name-label">Vriam</span>
+        <label class="switch">
+            <input type="checkbox" class="user-switch" value="Vriam">
+            <span class="slider"></span>
+        </label>
+    </div>
+</div>
+
+<script>
+    // Seleccionamos todos los checkboxes
+    const checkboxes = document.querySelectorAll('.user-switch');
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            // Filtrar y obtener solo los checkboxes que están marcados actualmente
+            const marcados = Array.from(checkboxes).filter(cb => cb.checked);
+
+            // Si al marcar este pasamos del límite de 3 (es decir, hay 4 marcados)
+            if (marcados.length > 3) {
+                
+                // Buscamos los que ya estaban marcados ANTES de hacer click en este último
+                // Para evitar desactivar inmediatamente el que el usuario acaba de tocar
+                const candidatosParaDesactivar = marcados.filter(cb => cb !== this);
+
+                // Elegimos un índice al azar entre 0 y 2
+                const indiceAleatorio = Math.floor(Math.random() * candidatosParaDesactivar.length);
+                
+                // Desactivamos el elemento elegido al azar
+                candidatosParaDesactivar[indiceAleatorio].checked = false;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
